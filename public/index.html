@@ -64,17 +64,129 @@
             <h3 style="color: var(--primary-color); text-align: center;">Our Impact</h3>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; text-align: center;">
                 <div>
-                    <h4 style="color: var(--primary-color); margin: 0;">100+</h4>
+                    <h4 style="color: var(--primary-color); margin: 0;" id="total-restaurants">Loading...</h4>
                     <p style="margin: 0; color: var(--text-light);">Restaurants</p>
                 </div>
                 <div>
-                    <h4 style="color: var(--success-color); margin: 0;">50+</h4>
+                    <h4 style="color: var(--success-color); margin: 0;" id="total-ngos">Loading...</h4>
                     <p style="margin: 0; color: var(--text-light);">NGOs</p>
                 </div>
                 <div>
-                    <h4 style="color: var(--warning-color); margin: 0;">1000+</h4>
-                    <p style="margin: 0; color: var(--text-light);">Meals Shared</p>
+                    <h4 style="color: var(--warning-color); margin: 0;" id="total-posts">Loading...</h4>
+                    <p style="margin: 0; color: var(--text-light);">Food Posts</p>
                 </div>
+                <div>
+                    <h4 style="color: var(--info-color); margin: 0;" id="success-rate">Loading...</h4>
+                    <p style="margin: 0; color: var(--text-light);">Success Rate</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analytics Section -->
+        <div class="card mt-3" style="background: linear-gradient(135deg, rgba(76, 175, 80, 0.05) 0%, rgba(33, 150, 243, 0.05) 100%); border: 1px solid rgba(76, 175, 80, 0.1);">
+            <h3 style="color: var(--success-color); text-align: center; margin-bottom: 1.5rem;">📊 Platform Analytics</h3>
+            
+            <!-- Analytics Navigation -->
+            <div style="display: flex; justify-content: center; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap;">
+                <button class="analytics-tab active" onclick="showAnalyticsTab('overview')">Overview</button>
+                <button class="analytics-tab" onclick="showAnalyticsTab('restaurants')">Top Restaurants</button>
+                <button class="analytics-tab" onclick="showAnalyticsTab('trends')">Trends</button>
+                <button class="analytics-tab" onclick="showAnalyticsTab('locations')">Locations</button>
+                <button class="analytics-tab" onclick="showAnalyticsTab('performance')">Performance</button>
+            </div>
+
+            <!-- Overview Tab -->
+            <div id="overview-tab" class="analytics-content active">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+                    <div class="metric-card">
+                        <h4 style="color: var(--primary-color); margin: 0 0 0.5rem 0;">🍽️ Most Active Restaurant</h4>
+                        <p id="top-restaurant" style="margin: 0; font-weight: 500;">Loading...</p>
+                        <small style="color: var(--text-light);" id="top-restaurant-stats">Loading...</small>
+                    </div>
+                    <div class="metric-card">
+                        <h4 style="color: var(--success-color); margin: 0 0 0.5rem 0;">📈 Daily Average</h4>
+                        <p id="daily-average" style="margin: 0; font-weight: 500;">Loading...</p>
+                        <small style="color: var(--text-light);">posts per day</small>
+                    </div>
+                    <div class="metric-card">
+                        <h4 style="color: var(--warning-color); margin: 0 0 0.5rem 0;">📍 Top Location</h4>
+                        <p id="top-location" style="margin: 0; font-weight: 500;">Loading...</p>
+                        <small style="color: var(--text-light);" id="top-location-stats">Loading...</small>
+                    </div>
+                    <div class="metric-card">
+                        <h4 style="color: var(--info-color); margin: 0 0 0.5rem 0;">⏰ Expiring Soon</h4>
+                        <p id="expiring-soon" style="margin: 0; font-weight: 500;">Loading...</p>
+                        <small style="color: var(--text-light);">posts within 24h</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top Restaurants Tab -->
+            <div id="restaurants-tab" class="analytics-content">
+                <h4 style="color: var(--primary-color); margin-bottom: 1rem;">🍽️ Most Active Restaurants</h4>
+                <div id="top-restaurants-list" style="max-height: 300px; overflow-y: auto;">
+                    <div style="text-align: center; padding: 2rem;">
+                        <p style="color: var(--text-light);">Loading restaurant data...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trends Tab -->
+            <div id="trends-tab" class="analytics-content">
+                <h4 style="color: var(--success-color); margin-bottom: 1rem;">📈 Platform Trends</h4>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+                    <div class="trend-card">
+                        <h5 style="margin: 0 0 0.5rem 0;">Weekly Activity</h5>
+                        <div id="weekly-trend" style="height: 150px; background: rgba(76, 175, 80, 0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                            <p style="color: var(--text-light);">Loading chart...</p>
+                        </div>
+                    </div>
+                    <div class="trend-card">
+                        <h5 style="margin: 0 0 0.5rem 0;">Success Rate Trend</h5>
+                        <div id="success-trend" style="height: 150px; background: rgba(33, 150, 243, 0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                            <p style="color: var(--text-light);">Loading chart...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Locations Tab -->
+            <div id="locations-tab" class="analytics-content">
+                <h4 style="color: var(--warning-color); margin-bottom: 1rem;">📍 Popular Pickup Locations</h4>
+                <div id="locations-list" style="max-height: 300px; overflow-y: auto;">
+                    <div style="text-align: center; padding: 2rem;">
+                        <p style="color: var(--text-light);">Loading location data...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Tab -->
+            <div id="performance-tab" class="analytics-content">
+                <h4 style="color: var(--info-color); margin-bottom: 1rem;">📊 Performance Metrics</h4>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                    <div class="performance-card">
+                        <h5 style="margin: 0 0 0.5rem 0;">Response Time</h5>
+                        <p id="avg-response-time" style="margin: 0; font-size: 1.2rem; font-weight: 600; color: var(--success-color);">Loading...</p>
+                        <small style="color: var(--text-light);">average hours</small>
+                    </div>
+                    <div class="performance-card">
+                        <h5 style="margin: 0 0 0.5rem 0;">Completion Rate</h5>
+                        <p id="completion-rate" style="margin: 0; font-size: 1.2rem; font-weight: 600; color: var(--primary-color);">Loading...</p>
+                        <small style="color: var(--text-light);">successful pickups</small>
+                    </div>
+                    <div class="performance-card">
+                        <h5 style="margin: 0 0 0.5rem 0;">Active Users</h5>
+                        <p id="active-users" style="margin: 0; font-size: 1.2rem; font-weight: 600; color: var(--warning-color);">Loading...</p>
+                        <small style="color: var(--text-light);">this month</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Refresh Button -->
+            <div style="text-align: center; margin-top: 2rem;">
+                <button onclick="loadAnalytics()" style="background: linear-gradient(135deg, var(--success-color) 0%, #00c853 100%);">
+                    🔄 Refresh Analytics
+                </button>
             </div>
         </div>
     </div>
